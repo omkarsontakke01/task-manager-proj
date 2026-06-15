@@ -18,7 +18,13 @@ const app = express();
 // ============================================
 app.use(helmet());
 app.use(cors({
-  origin: config.clientUrl,
+  origin: (origin, callback) => {
+    if (config.clientUrl === '*') {
+      callback(null, true);
+    } else {
+      callback(null, config.clientUrl);
+    }
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
   allowedHeaders: ['Content-Type', 'Authorization'],
